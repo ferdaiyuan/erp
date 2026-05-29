@@ -1,0 +1,52 @@
+{
+  "source": "1688",
+  "sourceUrl": "https://detail.1688.com/offer/751515286283.html",
+  "offerId": "751515286283",
+  "title": "这是一个【更新后】的测试商品标题",
+  "price": {
+    "min": "12.00",
+    "max": "30.00",
+    "displayPrice": "¥12.00 - ¥30.00",
+    "currency": "CNY"
+  },
+  "shop": {
+    "name": "测试店铺",
+    "loginId": "testshop123",
+    "companyName": "测试科技有限公司",
+    "location": "浙江 杭州",
+    "years": "3年"
+  },
+  "trade": {
+    "minOrderQuantity": "5",
+    "soldCountText": "成交5000+件",
+    "repurchaseRateText": "45%"
+  },
+  "images": {
+    "main": [
+      "https://cbu01.alicdn.com/img/ibank/O1CN01_updated.jpg"
+    ],
+    "detail": [
+      "https://cbu01.alicdn.com/img/ibank/O1CN02_updated.jpg"
+    ]
+  },
+  "skus": [
+    {
+      "skuId": "sku003_updated",
+      "skuName": "绿色-L",
+      "price": "15.00",
+      "stock": "200",
+      "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN06_updated.jpg",
+      "attributes": {
+        "颜色": "绿色",
+        "尺寸": "L"
+      }
+    }
+  ],
+  "attributes": {
+    "品牌": "测试品牌-更新版",
+    "风格": "简约"
+  },
+  "quality": {
+    "warnings": []
+  }
+}

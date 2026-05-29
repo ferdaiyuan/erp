@@ -1,0 +1,68 @@
+{
+  "source": "1688",
+  "sourceUrl": "https://detail.1688.com/offer/751515286283.html",
+  "offerId": "751515286283",
+  "title": "这是一个测试商品标题",
+  "price": {
+    "min": "10.50",
+    "max": "25.00",
+    "displayPrice": "¥10.50 - ¥25.00",
+    "currency": "CNY"
+  },
+  "shop": {
+    "name": "测试店铺",
+    "loginId": "testshop123",
+    "companyName": "测试科技有限公司",
+    "location": "浙江 杭州",
+    "years": "3年"
+  },
+  "trade": {
+    "minOrderQuantity": "2",
+    "soldCountText": "成交1000+件",
+    "repurchaseRateText": "30%"
+  },
+  "images": {
+    "main": [
+      "https://cbu01.alicdn.com/img/ibank/O1CN01.jpg"
+    ],
+    "detail": [
+      "https://cbu01.alicdn.com/img/ibank/O1CN02.jpg",
+      "https://cbu01.alicdn.com/img/ibank/O1CN03.jpg"
+    ],
+    "sku": [
+      "https://cbu01.alicdn.com/img/ibank/O1CN04.jpg"
+    ]
+  },
+  "skus": [
+    {
+      "skuId": "sku001",
+      "skuName": "红色-S",
+      "price": "10.50",
+      "stock": "100",
+      "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN04.jpg",
+      "attributes": {
+        "颜色": "红色",
+        "尺寸": "S"
+      }
+    },
+    {
+      "skuId": "sku002",
+      "skuName": "蓝色-M",
+      "price": "12.00",
+      "stock": "80",
+      "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN05.jpg",
+      "attributes": {
+        "颜色": "蓝色",
+        "尺寸": "M"
+      }
+    }
+  ],
+  "attributes": {
+    "品牌": "测试品牌",
+    "材质": "棉",
+    "产地": "中国"
+  },
+  "quality": {
+    "warnings": []
+  }
+}

@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./1688-collector-backend
+    container_name: 1688-collector-backend
+    environment:
+      PORT: 3008
+      DATABASE_URL: postgres://1688_user:1688_password@postgres:5432/1688_collector
+      CORS_ORIGIN: "*"
+      CHATGPT2API_BASE_URL: http://host.docker.internal:8000/v1
+      CHATGPT2API_KEY: chatgpt2api
+      CHATGPT2API_TEXT_MODEL: gpt-5-5
+      CHATGPT2API_IMAGE_MODEL: gpt-image-2
+      CHATGPT2API_TIMEOUT_MS: 200000
+      BAIDU_TRANSLATE_APP_ID: ${BAIDU_TRANSLATE_APP_ID:-}
+      BAIDU_TRANSLATE_SECRET: ${BAIDU_TRANSLATE_SECRET:-}
+      BAIDU_TRANSLATE_TIMEOUT_MS: ${BAIDU_TRANSLATE_TIMEOUT_MS:-15000}
+    ports:
+      - "3008:3008"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: 1688-collector-postgres
+    environment:
+      POSTGRES_DB: 1688_collector
+      POSTGRES_USER: 1688_user
+      POSTGRES_PASSWORD: 1688_password
+    ports:
+      - "54328:5432"
+    volumes:
+      - 1688_collector_pgdata:/var/lib/postgresql/data
+      - ./1688-collector-backend/db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U 1688_user -d 1688_collector"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  1688_collector_pgdata:

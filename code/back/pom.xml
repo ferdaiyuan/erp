@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.7</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.dajiaoxing</groupId>
+  <artifactId>ozon-workbench-back</artifactId>
+  <version>0.1.0</version>
+  <name>ozon-workbench-back</name>
+  <description>Ozon AI 选品上架工作台后端</description>
+
+  <properties>
+    <java.version>21</java.version>
+    <mybatis-plus.version>3.5.9</mybatis-plus.version>
+    <sa-token.version>1.39.0</sa-token.version>
+    <redisson.version>3.40.2</redisson.version>
+    <minio.version>8.5.14</minio.version>
+    <hutool.version>5.8.35</hutool.version>
+    <easyexcel.version>4.0.3</easyexcel.version>
+    <mapstruct.version>1.6.3</mapstruct.version>
+    <springdoc.version>2.6.0</springdoc.version>
+    <lombok.mapstruct.binding.version>0.2.0</lombok.mapstruct.binding.version>
+  </properties>
+
+  <dependencies>
+    <!-- Spring MVC Web API基础能力，提供REST接口、JSON序列化和嵌入式Tomcat。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- 参数校验能力，支持@RequestBody DTO校验、表单校验和统一错误提示。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <!-- 健康检查、指标和运行状态暴露，便于容器环境探活与运维排查。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <!-- AOP切面支持，后续可用于日志、幂等、权限、审计等横切逻辑。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-aop</artifactId>
+    </dependency>
+    <!-- MyBatis-Plus增强版ORM，提供CRUD、分页、Wrapper查询等常用数据库能力。 -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+    <!-- MyBatis-Plus分页插件依赖，3.5.9 版本后分页拦截器从主包中拆分出来。 -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-jsqlparser</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+    <!-- MySQL JDBC驱动，用于连接MySQL 8数据库。 -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <!-- Sa-Token权限框架，用于登录、鉴权、会话和接口访问控制。 -->
+    <dependency>
+      <groupId>cn.dev33</groupId>
+      <artifactId>sa-token-spring-boot3-starter</artifactId>
+      <version>${sa-token.version}</version>
+    </dependency>
+    <!-- RabbitMQ客户端与Spring集成，用于异步任务投递和消费。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+    <!-- Redisson与Spring Boot集成，用于Redis缓存、分布式锁和高级数据结构。 -->
+    <dependency>
+      <groupId>org.redisson</groupId>
+      <artifactId>redisson-spring-boot-starter</artifactId>
+      <version>${redisson.version}</version>
+    </dependency>
+    <!-- MinIO官方SDK，用于商品图片、Excel和附件文件的对象存储操作。 -->
+    <dependency>
+      <groupId>io.minio</groupId>
+      <artifactId>minio</artifactId>
+      <version>${minio.version}</version>
+    </dependency>
+    <!-- EasyExcel用于导出Ozon表格、模板写入和大数据量Excel处理。 -->
+    <dependency>
+      <groupId>com.alibaba</groupId>
+      <artifactId>easyexcel</artifactId>
+      <version>${easyexcel.version}</version>
+    </dependency>
+    <!-- Hutool工具包，提供字符串、日期、文件、集合和加解密等常用辅助能力。 -->
+    <dependency>
+      <groupId>cn.hutool</groupId>
+      <artifactId>hutool-all</artifactId>
+      <version>${hutool.version}</version>
+    </dependency>
+    <!-- Apache Commons Lang，补充JDK缺少的字符串、对象、随机数等常用工具。 -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+    </dependency>
+    <!-- Jackson核心数据绑定模块，负责Java对象与JSON之间的序列化和反序列化。 -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <!-- Jackson对Java 8时间类型的支持，例如LocalDateTime和OffsetDateTime。 -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+    </dependency>
+    <!-- Jackson对Optional等JDK 8类型的支持，避免这些类型序列化行为异常。 -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jdk8</artifactId>
+    </dependency>
+    <!-- Jackson读取构造参数名的模块，便于record、构造注入DTO等场景反序列化。 -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.module</groupId>
+      <artifactId>jackson-module-parameter-names</artifactId>
+    </dependency>
+    <!-- MapStruct对象映射框架，用于Entity、DTO、VO之间的高性能类型转换。 -->
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+      <version>${mapstruct.version}</version>
+    </dependency>
+    <!-- OpenAPI文档与Swagger UI集成，便于本地调试和后续接口协作。 -->
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+      <version>${springdoc.version}</version>
+    </dependency>
+    <!-- Lombok用于减少样板代码，例如getter、setter、builder和构造器。 -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <!-- Spring Boot测试套件，提供单元测试、MockMvc和集成测试基础能力。 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- 编译插件，集中声明Lombok和MapStruct的注解处理器。 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            <!-- Lombok注解处理器，生成样板代码。 -->
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>1.18.32</version>
+            </path>
+            <!-- MapStruct注解处理器，生成类型映射实现类。 -->
+            <path>
+              <groupId>org.mapstruct</groupId>
+              <artifactId>mapstruct-processor</artifactId>
+              <version>1.5.5.Final</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <!-- Spring Boot打包插件，用于构建可直接运行的fat jar。 -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

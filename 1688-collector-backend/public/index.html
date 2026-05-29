@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1688 商品库</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="scroll-comfort">
+    <div class="shell">
+      <aside class="sidebar">
+        <header class="brand">
+          <div>
+            <h1>1688 商品库</h1>
+            <p id="statusText">连接后端中...</p>
+          </div>
+          <button id="refreshButton" class="icon-button" title="刷新商品列表">刷新</button>
+        </header>
+
+        <div class="searchbar">
+          <input id="searchInput" type="search" placeholder="搜索标题 / 店铺 / 商品 ID" autocomplete="off" />
+        </div>
+
+        <div class="list-meta">
+          <span id="productCount">0 个商品</span>
+          <span>最近更新优先</span>
+        </div>
+
+        <div id="productList" class="product-list"></div>
+      </aside>
+
+      <main class="workspace">
+        <section id="emptyState" class="empty-state">
+          <h2>暂无商品数据</h2>
+          <p>在 1688 商品详情页用插件采集并点击“保存数据库”，这里会自动展示商品、图片、SKU 和属性。</p>
+          <button id="emptyRefreshButton">刷新商品库</button>
+        </section>
+
+        <section id="detailView" class="detail-view" hidden>
+          <nav class="section-nav workflow-steps" aria-label="工作流步骤">
+            <strong>工作流</strong>
+            <a href="#section-workbench"><span>1</span>商品准备</a>
+            <a href="#field-ozon-category"><span>2</span>Ozon 文案</a>
+            <a href="#section-image-selection"><span>3</span>图片创作</a>
+            <a href="#section-template-manager"><span>4</span>高级设置</a>
+          </nav>
+
+          <header class="detail-header">
+            <div class="title-block">
+              <p id="productSourceId" class="eyebrow">-</p>
+              <h2 id="productTitle">-</h2>
+              <div class="manual-title-translation">
+                <label>
+                  <span>中文转俄语</span>
+                  <textarea id="manualTitleTranslateInput" rows="2" placeholder="输入中文标题或短句，固定翻译为俄语"></textarea>
+                </label>
+                <div class="manual-title-translation-actions">
+                  <button id="manualTitleTranslateButton" class="button secondary" type="button">翻译成俄语</button>
+                  <button id="manualTitleTranslateResult" class="manual-title-result is-empty" type="button" title="点击复制俄语译文">
+                    等待翻译
+                  </button>
+                </div>
+              </div>
+              <div id="productTags" class="tags"></div>
+            </div>
+            <div class="header-actions">
+              <a id="sourceLink" class="button secondary" href="#" target="_blank" rel="noreferrer">打开 1688</a>
+              <button id="copyJsonButton" class="button">复制 JSON</button>
+            </div>
+          </header>
+
+          <div class="summary-band">
+            <div>
+              <span>价格</span>
+              <strong id="summaryPrice">-</strong>
+            </div>
+            <div>
+              <span>SKU</span>
+              <strong id="summarySku">0</strong>
+            </div>
+            <div>
+              <span>图片</span>
+              <strong id="summaryImages">0</strong>
+            </div>
+            <div>
+              <span>属性</span>
+              <strong id="summaryAttributes">0</strong>
+            </div>
+          </div>
+
+          <nav class="workspace-tabs" aria-label="Ozon 工作台页面">
+            <button class="active" type="button" data-workspace-tab="facts">商品事实确认</button>
+            <button type="button" data-workspace-tab="copywriting">Ozon 文案</button>
+            <button type="button" data-workspace-tab="materials">素材与图包</button>
+            <button type="button" data-workspace-tab="settings">模板与原始数据</button>
+          </nav>
+
+          <div class="detail-layout">
+            <div class="detail-content">
+          <section id="section-workbench" class="panel full-width workbench" data-tab-panel="facts">
+            <div class="section-title">
+              <div>
+                <h3>商品事实确认</h3>
+                <span>先确认事实，再生成标题、图片文案和生图提示词。未确认字段不会进入提示词。</span>
+              </div>
+            </div>
+            <div class="enterprise-workflow">
+              <div class="workflow-node active"><strong>1</strong><span>选择 SKU</span></div>
+              <div class="workflow-node"><strong>2</strong><span>确认事实</span></div>
+              <div class="workflow-node"><strong>3</strong><span>生成文案</span></div>
+              <div class="workflow-node"><strong>4</strong><span>筛选素材</span></div>
+              <div class="workflow-node"><strong>5</strong><span>创建图包</span></div>
+            </div>
+            <div class="workbench-grid">
+              <label>
+                <span>使用 SKU</span>
+                <select id="selectedSkuSelect"></select>
+              </label>
+              <label>
+                <span>使用场景</span>
+                <div id="usageSceneGroup" class="checkbox-group"></div>
+              </label>
+              <label>
+                <span>目标人群</span>
+                <div id="targetAudienceGroup" class="checkbox-group"></div>
+              </label>
+              <section id="field-structured-facts" class="wide structured-facts-card">
+                <div class="section-title compact">
+                  <div>
+                    <h4>图文生产事实确认</h4>
+                    <span id="factFieldMeta">围绕标题、简介和 8 张图确认可使用事实</span>
+                  </div>
+                  <div class="inline-actions">
+                    <button id="aiFactsButton" type="button">AI 提取事实</button>
+                    <button id="confirmAllFactFieldsButton" type="button">确认全部有值字段</button>
+                    <button id="resetFactFieldsButton" type="button">重新从采集生成</button>
+                  </div>
+                </div>
+                <textarea id="productFactsInput" hidden></textarea>
+                <div id="factFieldGrid" class="fact-field-grid"></div>
+                <div class="confirmed-facts-preview">
+                  <div>
+                    <strong>已确认事实预览</strong>
+                    <span>后续标题、简介和生图提示词只读取这里</span>
+                  </div>
+                  <pre id="confirmedFactsPreview">暂无已确认事实</pre>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section id="section-copywriting" class="panel full-width workbench" data-tab-panel="copywriting" hidden>
+            <div class="section-title">
+              <div>
+                <h3>Ozon 文案生产</h3>
+                <span>标题、简介和图片文案只使用已确认商品事实。</span>
+              </div>
+            </div>
+            <div class="workbench-grid">
+              <div id="field-translated-title" class="translated-title-card wide">
+                <div>
+                  <span>标题翻译后的俄语</span>
+                  <p id="translatedTitleHint">打开商品后自动调用百度翻译并保存，点击译文可复制。</p>
+                </div>
+                <button id="translatedTitleButton" type="button" title="点击复制俄语标题">
+                  <strong id="translatedTitleText">等待翻译</strong>
+                </button>
+              </div>
+              <label id="field-ozon-category" class="wide">
+                <span>Ozon 类目</span>
+                <div class="category-picker">
+                  <input id="ozonCategoryInput" type="text" placeholder="输入关键词搜索类目" autocomplete="off" />
+                  <button id="addCategoryButton" type="button">添加类目</button>
+                  <button id="editCategoryButton" type="button">修改类目</button>
+                  <input id="ozonCategoryIdInput" type="hidden" />
+                  <div id="categoryDropdown" class="category-dropdown" hidden></div>
+                </div>
+              </label>
+              <label id="field-ozon-requirements" class="wide">
+                <span>类目要求</span>
+                <textarea id="ozonRequirementsInput" rows="3" placeholder="选择类目后自动带出，也可手动修改"></textarea>
+              </label>
+              <label id="field-ozon-examples" class="wide">
+                <span>Ozon 标题正确例子</span>
+                <textarea id="ozonExamplesInput" rows="3" placeholder="同类商品标题示例"></textarea>
+              </label>
+              <label id="field-ozon-bad-examples" class="wide">
+                <span>Ozon 标题错误例子</span>
+                <textarea id="ozonBadExamplesInput" rows="3" placeholder="选择类目后自动带出，用于提醒 AI 避免"></textarea>
+              </label>
+              <label id="field-generated-title" class="wide">
+                <span>Ozon 俄文标题</span>
+                <div class="field-with-action">
+                  <textarea id="generatedTitleInput" rows="2" placeholder="根据类目和商品事实卡生成，也可手动修改"></textarea>
+                  <button id="aiTitleButton" type="button">生成标题</button>
+                </div>
+                <div id="titleCandidateList" class="title-candidate-list" hidden></div>
+              </label>
+              <label id="field-generated-description" class="wide">
+                <span>Ozon 简介</span>
+                <div class="field-with-action">
+                  <textarea id="generatedDescriptionInput" rows="5" placeholder="根据 Ozon 俄文标题生成，也可手动修改"></textarea>
+                  <button id="aiDescriptionButton" type="button">生成简介</button>
+                </div>
+                <details id="descriptionTranslationBox" class="compact-translation" hidden>
+                  <summary>
+                    <strong>中文译文</strong>
+                    <span id="descriptionTranslationStatus">等待翻译</span>
+                  </summary>
+                  <p id="descriptionTranslationText"></p>
+                </details>
+              </label>
+            </div>
+          </section>
+
+          <div class="detail-grid">
+            <details class="panel collapsible-panel product-facts" data-tab-panel="facts">
+              <summary>基础信息</summary>
+              <div id="factList" class="fact-list"></div>
+            </details>
+
+            <details class="panel collapsible-panel image-panel" data-tab-panel="materials">
+              <summary>
+                <span>商品图片</span>
+                <em id="imageGroupMeta">-</em>
+              </summary>
+              <div id="imageGroups" class="image-groups"></div>
+            </details>
+
+            <section id="section-image-selection" class="panel full-width" data-tab-panel="materials">
+              <div class="section-title">
+                <div>
+                  <h3>素材与 Ozon 图包</h3>
+                  <span id="imageSelectionMeta">选择要生成的图片</span>
+                </div>
+              </div>
+              <div class="ozon-package-plan">
+                <div class="section-title compact">
+                  <div>
+                    <h4>建议图包清单</h4>
+                    <span id="imagePackagePlanMeta">根据已确认商品事实生成</span>
+                  </div>
+                </div>
+                <div id="imagePackagePlanList" class="image-package-plan-list"></div>
+              </div>
+            </section>
+
+            <section id="section-generation-tasks" class="panel full-width" data-tab-panel="generation" hidden>
+              <div class="section-title">
+                <div>
+                  <h3>生图任务队列</h3>
+                  <span id="generationTaskMeta">还没有任务</span>
+                </div>
+                <div class="inline-actions">
+                  <button id="createGenerationTasksButton" type="button">从图包创建任务</button>
+                  <button id="runAllGenerationTasksButton" type="button">执行全部等待任务</button>
+                  <button id="downloadGeneratedImagesButton" type="button">下载已生成图片</button>
+                  <button id="clearGenerationTasksButton" type="button">清空队列</button>
+                  <button id="refreshGenerationTasksButton" type="button">刷新任务</button>
+                </div>
+              </div>
+              <div id="generationTaskList" class="task-list"></div>
+            </section>
+
+            <section id="section-template-manager" class="panel full-width" data-tab-panel="settings">
+              <div class="section-title">
+                <h3>提示词模板管理</h3>
+                <span>先保存模板，再生成草稿</span>
+              </div>
+              <div id="templateList" class="template-list"></div>
+            </section>
+
+            <section id="section-prompt-drafts" class="panel full-width" data-tab-panel="copywriting">
+              <div class="section-title">
+                <h3>标题 / 简介提示词草稿</h3>
+                <span>AI 生成会使用这里对应的已保存模板</span>
+              </div>
+              <div class="prompt-output-grid">
+                <label id="field-title-prompt">
+                  <span>标题提示词</span>
+                  <textarea id="titlePromptOutput" rows="8" readonly></textarea>
+                </label>
+                <label id="field-description-prompt">
+                  <span>简介提示词</span>
+                  <textarea id="descriptionPromptOutput" rows="8" readonly></textarea>
+                </label>
+              </div>
+            </section>
+
+            <details class="panel collapsible-panel full-width" data-tab-panel="settings">
+              <summary>
+                <span>SKU</span>
+                <em id="skuMeta">-</em>
+              </summary>
+              <div id="skuTableWrap" class="table-wrap"></div>
+            </details>
+
+            <details class="panel collapsible-panel full-width" data-tab-panel="settings">
+              <summary>
+                <span>商品属性</span>
+                <em id="attributeMeta">-</em>
+              </summary>
+              <div id="attributeGrid" class="attribute-grid"></div>
+            </details>
+
+            <section class="panel full-width" data-tab-panel="settings">
+              <details>
+                <summary>原始采集 JSON</summary>
+                <pre id="rawJson"></pre>
+              </details>
+            </section>
+          </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="imagePreview" class="image-preview" hidden>
+      <button id="imagePreviewClose" class="preview-close" type="button" aria-label="关闭图片预览">×</button>
+      <div class="preview-frame">
+        <img id="imagePreviewImg" alt="商品图片预览" />
+        <p id="imagePreviewCaption"></p>
+      </div>
+    </div>
+
+    <div id="imageSelectionModal" class="modal image-selection-modal" hidden>
+      <div class="modal-card image-selection-modal-card">
+        <div class="modal-head">
+          <div>
+            <h3>图片选择与提示词</h3>
+            <p id="imageSelectionModalHint">选择参考图则图生图；不选择参考图则文生图。下方提示词已按当前图位自动填好。</p>
+          </div>
+          <button id="closeImageSelectionModalButton" type="button" aria-label="关闭">×</button>
+        </div>
+        <div id="imageSelectionList" class="image-selection-list"></div>
+      </div>
+    </div>
+
+    <div class="floating-save">
+      <span>工作台修改后记得保存</span>
+      <button id="saveWorkspaceButton" class="button secondary" type="button">保存工作台</button>
+    </div>
+
+    <div id="categoryModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="categoryModalTitle">添加 Ozon 类目</h3>
+          <button id="closeCategoryModalButton" type="button" aria-label="关闭">×</button>
+        </div>
+        <label>
+          <span>类目名称</span>
+          <textarea id="newCategoryNameInput" rows="2" placeholder="例如：Дом и сад > Текстиль > Подушки > Ортопедические подушки"></textarea>
+        </label>
+        <label>
+          <span>类目标题写作要求</span>
+          <textarea id="newCategoryRequirementsInput" rows="4"></textarea>
+        </label>
+        <label>
+          <span>正确示例</span>
+          <textarea id="newCategoryCorrectInput" rows="3"></textarea>
+        </label>
+        <label>
+          <span>错误示例</span>
+          <textarea id="newCategoryIncorrectInput" rows="3"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button id="cancelCategoryButton" type="button">取消</button>
+          <button id="saveCategoryButton" class="button secondary" type="button">保存并选择</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

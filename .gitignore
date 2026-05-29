@@ -1,0 +1,33 @@
+# Java / Spring Boot build output
+target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Frontend / Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs
+*.log
+logs/
+**/logs/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Maven / Gradle cache
+.mvn/wrapper/maven-wrapper.jar
+.gradle/

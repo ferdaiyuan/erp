@@ -1,0 +1,20 @@
+server:
+  port: 9081
+
+spring:
+  application:
+    name: ozon-workbench-back
+  profiles:
+    active: dev
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      # 统一逻辑删除字段约定：
+      # 1. 实体属性统一使用 isDeleted
+      # 2. 数据库字段统一使用 is_deleted
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
