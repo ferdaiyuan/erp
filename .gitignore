@@ -31,3 +31,4 @@ logs/
 # Maven / Gradle cache
 .mvn/wrapper/maven-wrapper.jar
 .gradle/
+.git-backup/
